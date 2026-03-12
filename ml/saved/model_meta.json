@@ -1,0 +1,84 @@
+{
+  "accuracy": 0.9123,
+  "n_train": 226,
+  "n_val": 57,
+  "n_features": 29,
+  "class_dist": {
+    "Down": 15,
+    "Neutral": 258,
+    "Up": 10
+  },
+  "top5_features": [
+    [
+      "bid_ask_vol_ratio",
+      0.05532751977443695
+    ],
+    [
+      "spread_bps_lag1",
+      0.052022360265254974
+    ],
+    [
+      "realized_vol",
+      0.05194650962948799
+    ],
+    [
+      "spread_bps_lag2",
+      0.04595799371600151
+    ],
+    [
+      "spread_x_ofi",
+      0.04511825740337372
+    ]
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      52,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "report": {
+    "Down": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "Neutral": {
+      "precision": 0.9122807017543859,
+      "recall": 1.0,
+      "f1-score": 0.9541284403669725,
+      "support": 52.0
+    },
+    "Up": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "accuracy": 0.9122807017543859,
+    "macro avg": {
+      "precision": 0.30409356725146197,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.3180428134556575,
+      "support": 57.0
+    },
+    "weighted avg": {
+      "precision": 0.8322560787934749,
+      "recall": 0.9122807017543859,
+      "f1-score": 0.8704329631417995,
+      "support": 57.0
+    }
+  },
+  "backend": "xgboost"
+}
