@@ -16,7 +16,7 @@ import bisect
 import itertools
 
 
-# Using sorted dict cause it can be used in any environemt , nd we do not need any further isntallations
+# Using sorted dict cause it can be used in any environemt , nd we do not need any further installations
 class SortedDict:
     """
     Minimal sorted-key dict backed by a sorted list of keys.
@@ -32,7 +32,7 @@ class SortedDict:
     # Store value in dictionary.
     def __setitem__(self, key, value):
         if key not in self._map:
-            bisect.insort(self._keys, key)
+            bisect.insort(self._keys, key)      # inserts while keeping the list sorted 
         self._map[key] = value
 
     # O(1) average lookup time
@@ -62,7 +62,7 @@ class SortedDict:
 
     def items(self):
         for k in self._keys:
-            yield k, self._map[k]
+            yield k, self._map[k]       # better form of return , nd dosent stop the function like return nd continues where it left off
 
     def keys(self):
         return list(self._keys)
@@ -84,6 +84,7 @@ class Order:
     # Runs whenever an order is created 
     def __init__(self, side: str, price: float, quantity: float, timestamp: int, agent: str = "unknown"):
         self.order_id   = next(Order._id_counter)
+        # next(...): This pulls the "next" value from that shared counter. Every time you create a new order, this function is called, the counter increments by 1, and the new number is handed to that specific instance.
         self.side       = side          # 'bid' | 'ask'
         self.price      = price
         self.quantity   = quantity
@@ -130,12 +131,16 @@ class LimitOrderBook:
         Guards against crossed-book conditions:
         - Bids must be strictly below best ask
         - Asks must be strictly above best bid
+
+        match happens when bid >= ask, hence trade exectute, nd then it should not remain in the book , so 
+        if it is remaining it should be the orderes that have not matched yet 
+
         """
         if order.side == "bid":
             ba = self.best_ask()
             if ba is not None and order.price >= ba:
                 return  # would cross — discard
-            key = -order.price
+            key = -order.price          # negating the prices , so that the best ask is at the top 
             book = self._bids
         else:
             bb = self.best_bid()
